@@ -376,7 +376,9 @@ def signup():
     # Check for missing fields
     if not name or not email or not username or not password:
         return jsonify({"error": "All fields  are required."}), 400
-
+    # Name should be in alphabets
+    if not name.isalpha():
+        return jsonify({"error": "Invalid Name. Only alphabets are allowed."}), 400
     # Check for duplicate email or username
     if User.query.filter_by(email=email).first():
         return jsonify({"error": "Email is already registered."}), 400
